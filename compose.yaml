@@ -10,12 +10,27 @@ services:
       POSTGRES_INITDB_ARGS: --encoding=UTF8 --locale=C
     volumes:
       - postgres_data:/var/lib/postgresql
+      - ./data:/practice/data:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
       interval: 2s
       timeout: 3s
       retries: 20
       start_period: 5s
+
+  init:
+    image: postgres:18.4-bookworm
+    environment:
+      PGHOST: db
+      PGDATABASE: music_recommendations
+      PGUSER: music_app
+      PGPASSWORD: ${POSTGRES_PASSWORD:-music-recommendations-demo}
+    volumes:
+      - ./sql:/practice/sql:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["psql", "-X", "-f", "/practice/sql/setup.sql"]
 
 volumes:
   postgres_data:

@@ -1,0 +1,129 @@
+{
+  "as_of": "2026-12-14T12:00:00Z",
+  "users": [{"id": 1}, {"id": 2}],
+  "genres": [
+    {"id": 1, "name": "Джаз"},
+    {"id": 2, "name": "Рок"},
+    {"id": 3, "name": "Электроника"}
+  ],
+  "artists": [
+    {"id": 1, "nickname": "Северный квартет"},
+    {"id": 2, "nickname": "Маяк"},
+    {"id": 3, "nickname": "Каменный берег"},
+    {"id": 4, "nickname": "Вектор"}
+  ],
+  "tracks": [
+    {"id": 101, "genre_id": 1, "title": "Северный свет", "duration_ms": 180000, "is_archived": false},
+    {"id": 102, "genre_id": 1, "title": "Утренний мост", "duration_ms": 180000, "is_archived": false},
+    {"id": 103, "genre_id": 1, "title": "Вечерний маршрут", "duration_ms": 180000, "is_archived": false},
+    {"id": 104, "genre_id": 1, "title": "Огни на крыше", "duration_ms": 180000, "is_archived": false},
+    {"id": 105, "genre_id": 1, "title": "Ночной архив", "duration_ms": 180000, "is_archived": true},
+    {"id": 201, "genre_id": 2, "title": "На встречной полосе", "duration_ms": 180000, "is_archived": false},
+    {"id": 202, "genre_id": 2, "title": "Каменный берег", "duration_ms": 180000, "is_archived": false},
+    {"id": 301, "genre_id": 3, "title": "Импульс", "duration_ms": 180000, "is_archived": false},
+    {"id": 302, "genre_id": 3, "title": "Линия горизонта", "duration_ms": 180000, "is_archived": false}
+  ],
+  "artist_tracks": [
+    {"track_id": 101, "artist_id": 1},
+    {"track_id": 102, "artist_id": 2},
+    {"track_id": 103, "artist_id": 2},
+    {"track_id": 104, "artist_id": 1},
+    {"track_id": 104, "artist_id": 2},
+    {"track_id": 105, "artist_id": 1},
+    {"track_id": 201, "artist_id": 3},
+    {"track_id": 202, "artist_id": 3},
+    {"track_id": 301, "artist_id": 4},
+    {"track_id": 302, "artist_id": 4}
+  ],
+  "listening_history": [
+    {
+      "user_id": 1, "attempt_id": "00000000-0000-4000-8000-000000000001", "track_id": 101,
+      "started_at": "2026-12-05T10:00:00Z", "duration_ms": 180000, "listened_ms": 90000, "state": "INTERRUPTED"
+    },
+    {
+      "user_id": 1, "attempt_id": "00000000-0000-4000-8000-000000000002", "track_id": 101,
+      "started_at": "2026-12-05T18:00:00Z", "duration_ms": 180000, "listened_ms": 144000, "state": "INTERRUPTED"
+    },
+    {
+      "user_id": 1, "attempt_id": "00000000-0000-4000-8000-000000000003", "track_id": 201,
+      "started_at": "2026-12-06T09:00:00Z", "duration_ms": 180000, "listened_ms": 36000, "state": "SKIPPED"
+    },
+    {
+      "user_id": 1, "attempt_id": "00000000-0000-4000-8000-000000000004", "track_id": 201,
+      "started_at": "2026-12-06T11:00:00Z", "duration_ms": 180000, "listened_ms": 18000, "state": "SKIPPED"
+    },
+    {
+      "user_id": 1, "attempt_id": "00000000-0000-4000-8000-000000000005", "track_id": 201,
+      "started_at": "2026-12-07T10:00:00Z", "duration_ms": 180000, "listened_ms": 54000, "state": "SKIPPED"
+    },
+    {
+      "user_id": 1, "attempt_id": "00000000-0000-4000-8000-000000000006", "track_id": 301,
+      "started_at": "2026-11-30T11:59:59Z", "duration_ms": 180000, "listened_ms": 180000, "state": "ENDED"
+    },
+    {
+      "user_id": 1, "attempt_id": "00000000-0000-4000-8000-000000000007", "track_id": 301,
+      "started_at": "2026-12-08T10:00:00Z", "duration_ms": 180000, "listened_ms": 9000, "state": "ERROR"
+    }
+  ],
+  "favorite_tracks": [{"user_id": 1, "track_id": 102, "added_at": "2026-12-04T16:00:00Z"}],
+  "scenarios": [
+    {
+      "name": "baseline",
+      "user_id": 1,
+      "expected": {
+        "status": "PERSONALIZED",
+        "genre_scores": {"1": 5, "2": -1},
+        "artist_scores": {"1": 3, "2": 2, "3": -1},
+        "candidate_scores": {"101": 8, "102": 7, "103": 7, "104": 8, "201": -2, "202": -2, "301": 0, "302": 0},
+        "track_ids": [101, 104, 102, 103]
+      }
+    },
+    {
+      "name": "new_listening_attempt",
+      "user_id": 1,
+      "add_listening_history": [
+        {
+          "user_id": 1, "attempt_id": "00000000-0000-4000-8000-000000000008", "track_id": 103,
+          "started_at": "2026-12-13T10:00:00Z", "duration_ms": 180000, "listened_ms": 90000, "state": "INTERRUPTED"
+        }
+      ],
+      "expected": {
+        "status": "PERSONALIZED",
+        "genre_scores": {"1": 8, "2": -1},
+        "artist_scores": {"1": 3, "2": 5, "3": -1},
+        "candidate_scores": {"101": 11, "102": 13, "103": 13, "104": 13, "201": -2, "202": -2, "301": 0, "302": 0},
+        "track_ids": [102, 103, 104, 101]
+      }
+    },
+    {
+      "name": "favorite_removed",
+      "user_id": 1,
+      "remove_favorite_track_ids": [102],
+      "expected": {
+        "status": "PERSONALIZED",
+        "track_ids": [101, 104, 102, 103],
+        "candidate_scores": {"101": 6, "102": 3, "103": 3, "104": 6, "201": -2, "202": -2, "301": 0, "302": 0}
+      }
+    },
+    {
+      "name": "empty_history",
+      "user_id": 2,
+      "expected": {"status": "STARTER", "track_ids": [101, 201, 301, 102, 202, 302, 103, 104]}
+    },
+    {
+      "name": "only_negative_feedback",
+      "user_id": 1,
+      "remove_favorite_track_ids": [102],
+      "remove_listening_attempt_ids": [
+        "00000000-0000-4000-8000-000000000001", "00000000-0000-4000-8000-000000000002"
+      ],
+      "expected": {"status": "STARTER", "track_ids": [101, 301, 102, 302, 103, 104]}
+    },
+    {
+      "name": "no_available_tracks",
+      "user_id": 1,
+      "archive_all_tracks": true,
+      "expected": {"status": "EMPTY", "track_ids": []}
+    }
+  ]
+}
