@@ -32,5 +32,18 @@ services:
         condition: service_healthy
     command: ["psql", "-X", "-f", "/practice/sql/setup.sql"]
 
+  python:
+    build:
+      context: .
+    environment:
+      PGHOST: db
+      PGDATABASE: music_recommendations
+      PGUSER: music_app
+      PGPASSWORD: ${POSTGRES_PASSWORD:-music-recommendations-demo}
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    command: ["--user-id", "1", "--as-of", "2026-12-14T12:00:00Z"]
+
 volumes:
   postgres_data:

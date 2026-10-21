@@ -1,0 +1,12 @@
+**
+!Dockerfile
+!requirements.txt
+!python/
+!python/music_recommendations/
+!python/music_recommendations/**
+!data/
+!data/fixture.json
+!tests/
+!tests/*.py
+**/__pycache__
+**/*.pyc
