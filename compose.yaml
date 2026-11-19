@@ -1,5 +1,11 @@
 name: music-recommendations
 
+x-database-client: &database-client
+  PGHOST: db
+  PGDATABASE: music_recommendations
+  PGUSER: music_app
+  PGPASSWORD: ${POSTGRES_PASSWORD:-music-recommendations-demo}
+
 services:
   db:
     image: postgres:18.4-bookworm
@@ -20,11 +26,7 @@ services:
 
   init:
     image: postgres:18.4-bookworm
-    environment:
-      PGHOST: db
-      PGDATABASE: music_recommendations
-      PGUSER: music_app
-      PGPASSWORD: ${POSTGRES_PASSWORD:-music-recommendations-demo}
+    environment: *database-client
     volumes:
       - ./sql:/practice/sql:ro
     depends_on:
@@ -35,11 +37,16 @@ services:
   python:
     build:
       context: .
-    environment:
-      PGHOST: db
-      PGDATABASE: music_recommendations
-      PGUSER: music_app
-      PGPASSWORD: ${POSTGRES_PASSWORD:-music-recommendations-demo}
+    environment: *database-client
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    command: ["--user-id", "1", "--as-of", "2026-12-14T12:00:00Z"]
+
+  java:
+    build:
+      context: ./java
+    environment: *database-client
     depends_on:
       init:
         condition: service_completed_successfully

@@ -1,4 +1,5 @@
 /.env
 /.venv/
+/java/target/
 __pycache__/
 *.pyc
