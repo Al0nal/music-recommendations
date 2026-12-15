@@ -3,3 +3,8 @@
 /java/target/
 __pycache__/
 *.pyc
+/docs/
+/AGENTS.md
+/CONTEXT.md
+/.agents/
+/.codex/
